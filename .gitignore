@@ -1,0 +1,19 @@
+# OS & System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Build / Env
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.log
+*.zip

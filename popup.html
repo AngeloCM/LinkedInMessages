@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body{width:300px;margin:10px;font:13px system-ui,sans-serif;background:#1b1f23;color:#e8eaed}
+  label{display:block;margin:8px 0 2px;font-weight:600}
+  input[type=text],input[type=number],select,textarea{width:100%;box-sizing:border-box;background:#121518;color:inherit;border:1px solid #38434f;border-radius:6px;padding:6px}
+  textarea{height:90px;resize:vertical}
+  .row{display:flex;gap:6px;margin-top:10px}
+  .lim{margin-top:0}
+  button{flex:1;padding:8px;border:0;border-radius:6px;font-weight:600;color:#fff;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default}
+  #go{background:#0a66c2}#stop{background:#d93025}
+  #cnt{float:right;font-weight:400;font-size:11px;color:#9aa0a6}#cnt.over{color:#f28b82}
+  .chk{display:flex;gap:6px;align-items:center;margin-top:8px}
+  .chk input{width:auto}
+  #st{margin-top:10px;font-size:12px;color:#8ab4f8}
+</style>
+<label>Cargo / palavra-chave</label>
+<input type="text" id="query" placeholder="Software Engineer">
+<label>Localidade</label>
+<input type="text" id="location" placeholder="United States">
+<label>Nota <span id="cnt"></span></label>
+<textarea id="note" maxlength="300" placeholder="Hi {firstName}, ..."></textarea>
+<label class="chk"><input type="checkbox" id="otw"> Apenas Open to Work</label>
+<label>Critério de parada</label>
+<div class="row lim">
+  <select id="limitType">
+    <option value="unlimited">Sem limite</option>
+    <option value="people">Pessoas</option>
+    <option value="pages">Páginas</option>
+    <option value="time">Tempo</option>
+  </select>
+  <input type="number" id="limitValue" min="1" value="10">
+  <select id="timeUnit">
+    <option value="minutes">Minutos</option>
+    <option value="hours">Horas</option>
+    <option value="days">Dias</option>
+  </select>
+</div>
+<div class="row"><button id="go">Iniciar</button><button id="stop">Parar</button></div>
+<div id="st"></div>
+<script src="popup.js"></script>
