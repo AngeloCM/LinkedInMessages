@@ -6,7 +6,7 @@ Extensão de navegador cross-browser (**Google Chrome, Mozilla Firefox e Apple S
 
 ## ✨ Visão Geral e Funcionalidades
 
-- **Busca Inteligente por Pessoas e Localidade:** Inicia automaticamente uma busca filtrada por **Pessoas** (*People*) aplicando o cargo/palavra-chave e a localidade configurada, ou opera diretamente na página de resultados já aberta.
+- **Busca Inteligente por Pessoas e Localidade:** Inicia automaticamente uma busca filtrada por **Pessoas** (*People*). Aceita **vários cargos** (combinados em busca booleana `"Cargo 1" OR "Cargo 2"`) e **várias localidades** (aplicadas no filtro nativo de localização), ou opera diretamente na página de resultados já aberta.
 - **Filtro Exclusivo `#OPEN_TO_WORK`:** Opção para enviar convites apenas para perfis que possuem o selo verde *Open to Work* na foto de perfil.
 - **Nota Personalizada com `{firstName}`:** Substitui dinamicamente `{firstName}` pelo primeiro nome de cada perfil e exibe contador de caracteres em tempo real (`200` grátis / `300` Premium).
 - **Resiliência e Fallback de Navegação:** Se o LinkedIn redirecionar a página após um clique, a extensão retorna automaticamente para a URL original da lista e retoma a partir do próximo perfil ainda não processado.
@@ -64,8 +64,8 @@ Não é necessário instalar nada além do navegador:
 1. Acesse [linkedin.com](https://www.linkedin.com/) e faça login na sua conta.
 2. Clique no ícone da extensão **LinkedIn Connect Automator** na barra do navegador.
 3. Preencha os campos do painel:
-   - **Cargo / palavra-chave:** Ex: `Software Engineer` *(deixe em branco se já estiver em uma página de busca filtrada manualmente)*.
-   - **Localidade:** Ex: `United States`, `Brazil`, `Canada`, etc.
+   - **Cargos:** defina a quantidade no campo numérico ao lado do título e preencha um cargo por campo (ex: `Software Engineer`). Com mais de um, a extensão busca `"Cargo 1" OR "Cargo 2"`. Com um só, você pode usar operadores booleanos (`"gerente de produto"`, `vendas OR marketing`, `programador NOT gerente`). Deixe em branco se já estiver em uma busca filtrada manualmente.
+   - **Localidades:** defina a quantidade e preencha uma localidade por campo (ex: `United States`, `Brazil`, `Canada`). Todas entram juntas no filtro de localização da busca.
    - **Nota:** Escreva sua mensagem usando `{firstName}` para inserir o primeiro nome do contato (ex: `Hi {firstName}, I came across your profile and would love to connect!`).
    - **Apenas Open to Work:** Marque se quiser filtrar somente candidatos com o selo `#OPEN_TO_WORK`.
    - **Critério de parada:** Escolha entre *Sem limite*, *Pessoas*, *Páginas* ou *Tempo* e defina o valor desejado.

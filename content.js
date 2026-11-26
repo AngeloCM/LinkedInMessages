@@ -167,20 +167,25 @@
     return 'ok';
   }
 
-  async function applyLocation(loc) {
+  async function applyLocations(locs) {
+    const before = location.search;
     const fb = [...document.querySelectorAll('button')].find((b) => /^(locations|locais|localidades?)\b/i.test((b.innerText || '').trim()));
     if (!fb) return false;
     fb.click();
-    const inp = await waitFor(() => document.querySelector('input[placeholder*="location" i],input[placeholder*="local" i]'));
-    if (!inp) return false;
-    inp.focus();
-    setVal(inp, loc);
-    const opt = await waitFor(() => document.querySelector('[role="option"]'));
-    if (!opt) return false;
-    opt.click();
+    for (const loc of locs) {
+      const inp = await waitFor(() => document.querySelector('input[placeholder*="location" i],input[placeholder*="local" i]'));
+      if (!inp) return false;
+      inp.focus();
+      setVal(inp, loc);
+      const pre = loc.slice(0, 3).toLowerCase();
+      const opt = await waitFor(() => [...document.querySelectorAll('[role="option"]')].find((o) => norm(o).toLowerCase().includes(pre)));
+      if (!opt) return false;
+      opt.click();
+      await sleep(0.8, 1.5);
+    }
     const show = await waitFor(() => [...document.querySelectorAll('button')].find((b) => /show results|mostrar resultados/i.test(b.innerText || '')));
     show?.click();
-    return !!(await waitFor(() => /geoUrn/.test(location.search), 10000));
+    return !!(await waitFor(() => location.search !== before, 10000));
   }
 
   async function ensureScope() {
@@ -191,9 +196,10 @@
       location.href = u.href;
       return false;
     }
-    if (cfg.location && !u.searchParams.has('geoUrn') && !(await getState()).locTried) {
+    const st = await getState();
+    if (st.pendingLocs?.length && !st.locTried) {
       await setState({ locTried: true });
-      if (!(await applyLocation(cfg.location))) { await finish('Falha ao aplicar localidade'); return false; }
+      if (!(await applyLocations(st.pendingLocs))) { await finish('Falha ao aplicar localidade'); return false; }
     }
     return true;
   }

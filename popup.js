@@ -1,9 +1,32 @@
 const api = globalThis.browser ?? globalThis.chrome;
 const $ = (id) => document.getElementById(id);
+const MAX = 10;
+const LISTS = {
+  queries: { count: 'qCount', first: 'Software Engineer', label: 'Cargo' },
+  locations: { count: 'lCount', first: 'United States', label: 'Localidade' }
+};
+
+const list = (id) => [...document.querySelectorAll(`#${id} input`)].map((i) => i.value.trim());
+const build = (id, n, vals) => {
+  const { first, label } = LISTS[id];
+  $(id).replaceChildren(...Array.from({ length: n }, (_, i) => {
+    const e = document.createElement('input');
+    e.type = 'text';
+    e.placeholder = i ? `${label} ${i + 1}` : first;
+    e.value = vals[i] || '';
+    return e;
+  }));
+};
+const resize = (id, vals = list(id)) => {
+  const c = $(LISTS[id].count);
+  const n = Math.min(MAX, Math.max(1, +c.value || 1));
+  c.value = n;
+  build(id, n, vals);
+};
 
 const read = () => ({
-  query: $('query').value.trim(),
-  location: $('location').value.trim(),
+  queries: list('queries'),
+  locations: list('locations'),
   note: $('note').value,
   onlyOpenToWork: $('otw').checked,
   limitType: $('limitType').value,
@@ -25,11 +48,16 @@ const render = (s) => {
   $('go').disabled = !!s?.running;
   $('stop').disabled = !s?.running;
 };
+const sync = () => { count(); toggle(); api.storage.local.set({ cfg: read() }); };
 
 (async () => {
   const { cfg = {}, state } = await api.storage.local.get(['cfg', 'state']);
-  $('query').value = cfg.query || '';
-  $('location').value = cfg.location || '';
+  const qs = cfg.queries ?? (cfg.query ? [cfg.query] : []);
+  const ls = cfg.locations ?? (cfg.location ? [cfg.location] : []);
+  $('qCount').value = Math.max(1, qs.length);
+  $('lCount').value = Math.max(1, ls.length);
+  build('queries', Math.min(MAX, Math.max(1, qs.length)), qs);
+  build('locations', Math.min(MAX, Math.max(1, ls.length)), ls);
   $('note').value = cfg.note || '';
   $('otw').checked = !!cfg.onlyOpenToWork;
   $('limitType').value = cfg.limitType || 'unlimited';
@@ -40,7 +68,8 @@ const render = (s) => {
   render(state);
 })();
 
-const sync = () => { count(); toggle(); api.storage.local.set({ cfg: read() }); };
+$('qCount').onchange = () => { resize('queries'); sync(); };
+$('lCount').onchange = () => { resize('locations'); sync(); };
 document.addEventListener('input', sync);
 document.addEventListener('change', sync);
 

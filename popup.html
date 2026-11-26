@@ -4,6 +4,8 @@
   body{width:300px;margin:10px;font:13px system-ui,sans-serif;background:#1b1f23;color:#e8eaed}
   label{display:block;margin:8px 0 2px;font-weight:600}
   input[type=text],input[type=number],select,textarea{width:100%;box-sizing:border-box;background:#121518;color:inherit;border:1px solid #38434f;border-radius:6px;padding:6px}
+  label input.qty{width:52px;float:right;padding:2px 4px}
+  .list input{margin-top:4px}
   textarea{height:90px;resize:vertical}
   .row{display:flex;gap:6px;margin-top:10px}
   .lim{margin-top:0}
@@ -15,10 +17,10 @@
   .chk input{width:auto}
   #st{margin-top:10px;font-size:12px;color:#8ab4f8}
 </style>
-<label>Cargo / palavra-chave</label>
-<input type="text" id="query" placeholder="Software Engineer">
-<label>Localidade</label>
-<input type="text" id="location" placeholder="United States">
+<label>Cargos <input type="number" id="qCount" class="qty" min="1" max="10" value="1" title="Quantidade de cargos"></label>
+<div class="list" id="queries"></div>
+<label>Localidades <input type="number" id="lCount" class="qty" min="1" max="10" value="1" title="Quantidade de localidades"></label>
+<div class="list" id="locations"></div>
 <label>Nota <span id="cnt"></span></label>
 <textarea id="note" maxlength="300" placeholder="Hi {firstName}, ..."></textarea>
 <label class="chk"><input type="checkbox" id="otw"> Apenas Open to Work</label>
